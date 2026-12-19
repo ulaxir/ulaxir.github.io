@@ -1,7 +1,13 @@
 ---
 // ZONA 1: aquí van las variables
 const alias = 'ulaxir';
-
+const info =[
+  { label:'OS', value:'Arch Linux'},
+  { label:'WM', value:'Hyprland'},
+  { label:'Shell', value:'zsh'},
+  { label:'Editor', value:'Neovim'},
+  { label:'Terminal', value:'kitty'},
+];
 const banner = `██╗   ██╗██╗      █████╗ ██╗  ██╗██╗██████╗
 ██║   ██║██║     ██╔══██╗╚██╗██╔╝██║██╔══██╗
 ██║   ██║██║     ███████║ ╚███╔╝ ██║██████╔╝
@@ -18,11 +24,39 @@ const banner = `██╗   ██╗██╗      █████╗ ██╗
     <title>{alias}</title>
   </head>
   <body>
+    
+    <nav class="bar">
+  <div>
+    <a href="#whoami">1</a>
+    <a href="#proyectos">2</a>
+    <a href="#contacto">3</a>
+  </div>
+  <span>{alias}@arch</span>
+</nav>
+    <main class="desktop">
+  <section class="window" id="whoami">
     <!-- ZONA 2: aquí va lo que se ve en la página -->
     <p><span class="prompt">{alias}@arch</span> ~ ><span class="command"> whoami</span></p>
-    <pre class="banner">{banner} </pre>
+    <div class = "fetch">
+      <pre class="banner">{banner} </pre>
+      <div>
+        {info.map((item) => (
+          <p><span class="prompt">{item.label}</span> : <span class="command">{item.value}</span></p>
+        ))}
+      </div>
+    </div>
     <p>Hi! I am {alias}.</p>
     <p> This will be my portfolio for everything I will do as a software developer</p>
+  </section>
+
+  <section class="window" id="proyectos">
+    <p><span class="prompt">{alias}@arch</span> ~ ><span class="command"> pacman -Q</span></p>
+  </section>
+
+  <section class="window" id="contacto">
+    <p><span class="prompt">{alias}@arch</span> ~ ><span class="command"> cat contacto</span></p>
+  </section>
+</main>
   </body>
 </html>
 
@@ -42,6 +76,43 @@ const banner = `██╗   ██╗██╗      █████╗ ██╗
   }
 
   .banner{
-    color: #ff0000; 
+    /*degradado de colores para banner*/
+    width: fit-content;
+    background: linear-gradient(45deg, #7aa2f7, #7dcfff);
+    background-clip: text;
+    color: transparent;
   }
+
+  .desktop{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.window{
+  border: 2px solid #292e42;
+  border-radius: 10px;
+  padding: 16px;
+  min-width: 0;
+  overflow-x: auto;
+}
+.window:hover{
+  border-color: #7aa2f7;
+}
+#whoami{
+  grid-column: 1 / -1; /* ocupa todo el ancho */
+}
+
+.bar{
+  display: flex;
+  justify-content: space-between;  /* uno a cada lado */
+  border: 2px solid #292e42; /* igual que .window */
+  border-radius: 10px;    /* igual que .window */
+  padding: 8px 16px;
+  margin-bottom: 12px;
+}
+.bar a{
+  color: #7aa2f7;         /* azul de Hyprland */
+  text-decoration: none;
+  margin-right: 12px;     /* separa los números */
+}
 </style>
