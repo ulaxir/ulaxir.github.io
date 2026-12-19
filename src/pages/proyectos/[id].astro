@@ -1,5 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import { alias } from '../../config';
 
 // Crea una página por cada .md de src/content/proyectos
 export async function getStaticPaths() {
@@ -14,17 +16,51 @@ const { p } = Astro.props;
 const { Content } = await render(p);
 ---
 
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>{p.data.nombre}</title>
-  </head>
-  <body>
-    <a href="/">cd ..</a>
-    <h1>{p.data.nombre}</h1>
+<Layout title={`${p.data.nombre} · ${alias}`}>
+  <main class="window proyecto">
+    <p><span class="prompt">{alias}@arch</span> ~ ><span class="command"> cat proyectos/{p.id}.md</span></p>
+
+    <h1>{p.data.nombre} <span class="version">{p.data.version}</span></h1>
     <p>{p.data.descripcion}</p>
-    <Content />
-  </body>
-</html>
+    <p class="stack">Depends On : {p.data.stack.join('  ')}</p>
+
+    <div class="contenido">
+      <Content />
+    </div>
+
+    <p><span class="prompt">{alias}@arch</span> ~ > <a href="/">cd ..</a></p>
+  </main>
+</Layout>
+
+<style>
+  .proyecto{
+    flex: 1; /* ocupa todo el hueco, como en la portada */
+  }
+  .version{
+    color: #9ece6a;
+    font-size: 16px;
+  }
+  .stack{
+    color: #bb9af7;
+  }
+  .contenido{
+    max-width: 75ch; /* líneas cómodas de leer */
+    line-height: 1.6;
+    margin: 32px 0;
+  }
+  /* :global porque este HTML sale del .md */
+  .contenido :global(h2){
+    color: #7aa2f7;
+  }
+  .proyecto :global(a){
+    color: #7dcfff;
+  }
+  .contenido :global(img){
+    max-width: 100%;
+  }
+  .contenido :global(pre){
+    padding: 16px;
+    border-radius: 10px;
+    overflow-x: auto;
+  }
+</style>
