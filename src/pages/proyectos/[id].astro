@@ -1,0 +1,30 @@
+---
+import { getCollection, render } from 'astro:content';
+
+// Crea una página por cada .md de src/content/proyectos
+export async function getStaticPaths() {
+  const proyectos = await getCollection('proyectos');
+  return proyectos.map((p) => ({
+    params: { id: p.id },
+    props: { p },
+  }));
+}
+
+const { p } = Astro.props;
+const { Content } = await render(p);
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{p.data.nombre}</title>
+  </head>
+  <body>
+    <a href="/">cd ..</a>
+    <h1>{p.data.nombre}</h1>
+    <p>{p.data.descripcion}</p>
+    <Content />
+  </body>
+</html>

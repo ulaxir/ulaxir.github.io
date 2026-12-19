@@ -1,4 +1,6 @@
 ---
+import { getCollection } from 'astro:content';
+
 // ZONA 1: aquí van las variables
 const alias = 'ulaxir';
 const info =[
@@ -8,6 +10,10 @@ const info =[
   { label:'Editor', value:'Neovim'},
   { label:'Terminal', value:'kitty'},
 ];
+
+// Los proyectos se leen de src/content/proyectos
+const proyectos = await getCollection('proyectos');
+
 const banner = `██╗   ██╗██╗      █████╗ ██╗  ██╗██╗██████╗
 ██║   ██║██║     ██╔══██╗╚██╗██╔╝██║██╔══██╗
 ██║   ██║██║     ███████║ ╚███╔╝ ██║██████╔╝
@@ -47,16 +53,29 @@ const banner = `██╗   ██╗██╗      █████╗ ██╗
     </div>
     <p>Hi! I am {alias}.</p>
     <p> This will be my portfolio for everything I will do as a software developer</p>
+    
   </section>
 
-  <section class="window" id="proyectos">
-    <p><span class="prompt">{alias}@arch</span> ~ ><span class="command"> pacman -Q</span></p>
-  </section>
+  <aside class="window" id="proyectos">
+    <p><span class="prompt">{alias}@arch</span> ~ ><span class="command"> pacman -Qs</span></p>
 
-  <section class="window" id="contacto">
-    <p><span class="prompt">{alias}@arch</span> ~ ><span class="command"> cat contacto</span></p>
-  </section>
+    {proyectos.map((p) => (
+      <article class="paquete">
+        <p>
+          <span class="repo">{alias}/</span><a class="nombre" href={`/proyectos/${p.id}`}>{p.data.nombre}</a>
+          <span class="version">{p.data.version}</span>
+        </p>
+        <p class="descripcion">{p.data.descripcion}</p>
+        <p class="descripcion">Depends On : {p.data.stack.join('  ')}</p>
+      </article>
+    ))}
+  </aside>
 </main>
+
+<footer class="window" id="contacto">
+  <p><span class="prompt">{alias}@arch</span> ~ ><span class="command"> cat contacto</span></p>
+  <p>© 2026 {alias} · Made with Astro on Arch Linux</p>
+</footer>
   </body>
 </html>
 
@@ -65,6 +84,13 @@ const banner = `██╗   ██╗██╗      █████╗ ██╗
     background: #100e0f;
     color: #e7e1e2;
     font-family: 'JetBrainsMono Nerd Font', monospace;
+    /* la página ocupa toda la pantalla, en columna: barra, ventanas y footer */
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    margin: 0;
+    padding: 8px;
+    box-sizing: border-box;
   }
   .prompt{
     color: #88c0d0;
@@ -84,8 +110,10 @@ const banner = `██╗   ██╗██╗      █████╗ ██╗
   }
 
   .desktop{
+  flex: 1; /* ocupa todo el hueco libre y empuja el footer abajo */
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 300px 1fr;
+  grid-template-areas: "proyectos whoami";
   gap: 12px;
 }
 .window{
@@ -98,8 +126,21 @@ const banner = `██╗   ██╗██╗      █████╗ ██╗
 .window:hover{
   border-color: #7aa2f7;
 }
-#whoami{
-  grid-column: 1 / -1; /* ocupa todo el ancho */
+#proyectos{ grid-area: proyectos; }
+#whoami{ grid-area: whoami; }
+#contacto{ margin-top: 12px; }
+
+.paquete{ margin-bottom: 16px; }
+.paquete p{ margin: 0; }
+.paquete .descripcion{ padding-left: 16px; }
+.repo{ color: #bb9af7; }
+.nombre{
+  color: #e7e1e2;
+  font-weight: bold;
+}
+.version{
+  color: #9ece6a;
+  margin-left: 8px;
 }
 
 .bar{
@@ -114,5 +155,14 @@ const banner = `██╗   ██╗██╗      █████╗ ██╗
   color: #7aa2f7;         /* azul de Hyprland */
   text-decoration: none;
   margin-right: 12px;     /* separa los números */
+}
+@media (max-width: 700px){
+  .desktop{
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr auto; /* whoami crece, proyectos no */
+    grid-template-areas:
+      "whoami"
+      "proyectos";
+  }
 }
 </style>
