@@ -1,0 +1,47 @@
+---
+// ZONA 1: aquí van las variables
+const alias = 'ulaxir';
+
+const banner = `██╗   ██╗██╗      █████╗ ██╗  ██╗██╗██████╗
+██║   ██║██║     ██╔══██╗╚██╗██╔╝██║██╔══██╗
+██║   ██║██║     ███████║ ╚███╔╝ ██║██████╔╝
+██║   ██║██║     ██╔══██║ ██╔██╗ ██║██╔══██╗
+╚██████╔╝███████╗██║  ██║██╔╝ ██╗██║██║  ██║
+ ╚═════╝ ╚══════╝╚═╝  ╚═╝╚═╝  ╚═╝╚═╝╚═╝  ╚═╝`;
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{alias}</title>
+  </head>
+  <body>
+    <!-- ZONA 2: aquí va lo que se ve en la página -->
+    <p><span class="prompt">{alias}@arch</span> ~ ><span class="command"> whoami</span></p>
+    <pre class="banner">{banner} </pre>
+    <p>Hi! I am {alias}.</p>
+    <p> This will be my portfolio for everything I will do as a software developer</p>
+  </body>
+</html>
+
+<style>
+  body{
+    background: #100e0f;
+    color: #e7e1e2;
+    font-family: 'JetBrainsMono Nerd Font', monospace;
+  }
+  .prompt{
+    color: #88c0d0;
+    font-weight: bold;
+  }
+
+  .command{
+    color: #f8daed;
+  }
+
+  .banner{
+    color: #ff0000; 
+  }
+</style>
