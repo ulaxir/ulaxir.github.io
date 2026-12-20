@@ -13,6 +13,19 @@ const info =[
   { label:'Terminal', value:'kitty'},
 ];
 
+// Tecnologías: nombre y para qué la he usado
+const paquetes = [
+  { nombre: 'python', nota: 'Emergency Command' },
+  { nombre: 'fastapi', nota: 'REST APIs' },
+  { nombre: 'typescript', nota: 'web frontends' },
+  { nombre: 'react', nota: 'Emergency Command' },
+  { nombre: 'postgresql', nota: 'PostGIS maps' },
+  { nombre: 'docker', nota: 'dev environments' },
+  { nombre: 'qml', nota: 'Galadriel' },
+  { nombre: 'astro', nota: 'this website' },
+  { nombre: 'git', nota: 'version control' },
+];
+
 // Los proyectos se leen de src/content/proyectos
 const proyectos = await getCollection('proyectos');
 
@@ -40,6 +53,12 @@ const banner = `██╗   ██╗██╗      █████╗ ██╗
     <p>Hi! I am {alias}.</p>
     <p> This will be my portfolio for everything I will do as a software developer</p>
     
+    <p><span class="prompt">{alias}@arch</span> ~ ><span class="command"> pacman -Qe</span></p>
+    <ul class="paquetes">
+      {paquetes.map((p) => (
+        <li><strong>{p.nombre}</strong> <span class="nota">{p.nota}</span></li>
+      ))}
+</ul>
   </section>
 
   <aside class="window" id="proyectos">
@@ -52,11 +71,9 @@ const banner = `██╗   ██╗██╗      █████╗ ██╗
     {proyectos.map((p) => (
       <article class="paquete">
         <p>
-          <span class="repo">{alias}/</span><a class="nombre" href={`/proyectos/${p.id}`}>{p.data.nombre}</a>
+          <a class="nombre" href={`/proyectos/${p.id}`}>{p.data.nombre}</a>
           <span class="version">{p.data.version}</span>
         </p>
-        <p class="descripcion">{p.data.descripcion}</p>
-        <p class="descripcion">Depends On : {p.data.stack.join('  ')}</p>
       </article>
     ))}
   </aside>
@@ -120,5 +137,16 @@ const banner = `██╗   ██╗██╗      █████╗ ██╗
       "whoami"
       "proyectos";
   }
+}
+
+.paquetes{
+  list-style: none;      /* sin puntos */
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 8px 24px;
+}
+.nota{
+  color: #9ece6a;        /* el verde de las versiones en pacman */
 }
 </style>

@@ -55,6 +55,16 @@ const { Content } = await render(p);
   .proyecto :global(a){
     color: #7dcfff;
   }
+  .contenido :global(table){
+    display: block;      /* en el móvil se desplaza dentro, sin romper la página */
+    overflow-x: auto;
+    border-collapse: collapse;
+  }
+  .contenido :global(th),
+  .contenido :global(td){
+    padding: 6px 16px;
+    border: 1px solid #292e42;
+  }
   .contenido :global(img){
     max-width: 100%;
   }
