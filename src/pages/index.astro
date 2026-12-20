@@ -51,9 +51,9 @@ const banner = `██╗   ██╗██╗      █████╗ ██╗
       </div>
     </div>
     <p>Hi! I am {alias}.</p>
-    <p> This will be my portfolio for everything I will do as a software developer</p>
+    <p>I build web apps and Linux desktop tools, mostly with Python, TypeScript and React.</p>
     
-    <p><span class="prompt">{alias}@arch</span> ~ ><span class="command"> pacman -Qe</span></p>
+    <p><span class="prompt">{alias}@arch</span> ~ ><span class="command"> pacman -Qe</span> <span class="comentario"># my tech stack</span></p>
     <ul class="paquetes">
       {paquetes.map((p) => (
         <li><strong>{p.nombre}</strong> <span class="nota">{p.nota}</span></li>
@@ -145,6 +145,9 @@ const banner = `██╗   ██╗██╗      █████╗ ██╗
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
   gap: 8px 24px;
+}
+.comentario{
+  color: #7f849c;        /* gris, como un comentario en la terminal */
 }
 .nota{
   color: #9ece6a;        /* el verde de las versiones en pacman */

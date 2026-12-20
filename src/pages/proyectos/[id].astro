@@ -65,8 +65,17 @@ const { Content } = await render(p);
     padding: 6px 16px;
     border: 1px solid #292e42;
   }
+  .contenido :global(blockquote){
+    margin: 16px 0;
+    padding-left: 16px;
+    border-left: 2px solid #bb9af7;
+  }
   .contenido :global(img){
     max-width: 100%;
+    width: auto;         /* mantiene la proporción */
+    height: auto;
+    max-height: 480px;
+    border-radius: 10px;
   }
   .contenido :global(pre){
     padding: 16px;
